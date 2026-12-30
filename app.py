@@ -10,7 +10,9 @@ from werkzeug.security import generate_password_hash, check_password_hash
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "dev-only-change-me")
-DATABASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "signbridge.db")
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DATABASE = os.path.join(BASE_DIR, "signbridge.db")
+SEED_FILE = os.path.join(BASE_DIR, "data", "seed_signs.json")
 
 
 # ---------- database helpers ----------
@@ -56,9 +58,23 @@ def init_db():
             FOREIGN KEY (sign_id) REFERENCES signs(id)
         )
     """)
-    # Add starter signs (names only) the first time
+    # Seed signs and recorded landmark samples on a fresh database so a
+    # new clone can practise immediately. User accounts are never seeded.
     count = db.execute("SELECT COUNT(*) FROM signs").fetchone()[0]
-    if count == 0:
+    if count == 0 and os.path.exists(SEED_FILE):
+        with open(SEED_FILE, encoding="utf-8") as seed:
+            data = json.load(seed)
+        db.executemany(
+            "INSERT INTO signs (id, name, category, description) VALUES (?, ?, ?, ?)",
+            [(s["id"], s["name"], s["category"], s["description"])
+             for s in data["signs"]],
+        )
+        db.executemany(
+            "INSERT INTO sign_samples (sign_id, landmarks) VALUES (?, ?)",
+            [(s["sign_id"], json.dumps(s["landmarks"]))
+             for s in data["samples"]],
+        )
+    elif count == 0:
         letters = [(c, "Alphabet") for c in string.ascii_uppercase]
         numbers = [(str(n), "Numbers") for n in range(1, 11)]
         db.executemany("INSERT INTO signs (name, category) VALUES (?, ?)",
