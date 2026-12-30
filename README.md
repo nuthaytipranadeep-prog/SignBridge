@@ -2,6 +2,16 @@
 
 SignBridge is a web app for learning sign language with a webcam. It tracks hand landmarks in real time, compares them with recorded sign samples, and gives learners lessons, practice, a timed quiz, a translator, and a progress dashboard.
 
+## Screenshots
+
+| Home | Learn |
+| --- | --- |
+| ![SignBridge home page](docs/screenshots/home.png) | ![Learn signs page](docs/screenshots/learn.png) |
+
+| Practice | Dashboard |
+| --- | --- |
+| ![Practice page](docs/screenshots/practice.png) | ![Progress dashboard](docs/screenshots/dashboard.png) |
+
 ## Features
 
 - **Learn** — browse alphabet and number signs with descriptions of each hand shape.
@@ -81,7 +91,7 @@ The local SQLite database (`signbridge.db`) is created on first run and is inten
 
 ## Roadmap
 
-- Add screenshots and a short demo video.
+- Add a short demo video.
 - Support more signs beyond the alphabet and numbers, including common words.
 - Improve recognition accuracy with more samples from different users and lighting conditions.
 - Deploy a public demo so recruiters can try it without cloning the repository.
