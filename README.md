@@ -99,3 +99,7 @@ The local SQLite database (`signbridge.db`) is created on first run and is inten
 ## Author
 
 **Pranadeep Nuthayti** — BTech CSE (AI), Marwadi University.
+
+## License
+
+© 2026 Pranadeep Nuthayti. All rights reserved. This code is shared for viewing and portfolio purposes; it may not be copied, redistributed, or used commercially without permission.
